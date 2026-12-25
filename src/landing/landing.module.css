@@ -5,7 +5,7 @@
 .wrap { width: min(1200px, 100% - 40px); margin: 0 auto; }
 .narrow { max-width: 780px; }
 
-.header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--sky, #eceae4) 94%, transparent); }
+.header { position: sticky; top: 0; z-index: 20; background: var(--sky, #eceae4); }
 :global(.dark) .header { --sky: #0b0b0b; } :global(.coffee) .header { --sky: #eadfce; }
 .bar { width: min(1200px, 100% - 40px); height: 64px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
 .logo { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
@@ -109,10 +109,11 @@
 .gold .name button { background: #161616; color: #fff; } .gold .name button:hover { background: #383838; }
 .gold .name p { color: #8f1f17; }
 .footer { padding: 34px 0 44px; background: #131313; color: #c4c0b7; font-size: 15px; }
-.footer .wrap { display: grid; gap: 6px; } .footer a { text-decoration: underline; text-underline-offset: 3px; }
+.footer .wrap { display: grid; gap: 28px; } .words { display: grid; gap: 6px; } .footer .hunt { margin-top: 0; } .footer a { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (min-width: 560px) { .name > div { grid-template-columns: minmax(0, 1fr) auto; } }
 @media (min-width: 720px) {
+  .footer .wrap { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 48px; }
   .band { padding: 112px 0; }
   .scene { height: 560px; } .picker { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .habits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .picker button { display: grid; } .sheet { padding: 28px 30px 24px; } .pair article { padding: 32px; }

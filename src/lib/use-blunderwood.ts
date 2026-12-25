@@ -13,7 +13,7 @@ import { setPref } from "./use-pref";
 
 export type Working =
   | { step: "games" }
-  | { step: "engine"; games: { name: string; part: number }[]; fen: string }
+  | { step: "engine"; games: { name: string; part: number; review?: Review }[]; fen: string; first?: LostGame }
   | null;
 
 const text = (e: unknown) => (e instanceof Error ? e.message : "Something went wrong.");
@@ -140,14 +140,15 @@ export function useBlunderwood() {
       const before = await api.load(got.player);
       // A game reviewed before doesn't need the engine again.
       const had = new Map((before.review?.reviews ?? []).map((r) => [r.game.id, r]));
-      const parts = got.losses.map((g) => ({ name: g.opponent.name, part: had.has(g.id) ? 1 : 0 }));
+      const parts = got.losses.map((g) => ({ name: g.opponent.name, part: had.has(g.id) ? 1 : 0, review: had.get(g.id) }));
       const done: (Review | null)[] = got.losses.map((g) => had.get(g.id) ?? null);
       const todo = done.flatMap((r, i) => (r ? [] : [i]));
       let shown = 0;
+      const first = got.losses[todo[0]];
       const show = (fen: string, force = false) => {
         if (!force && Date.now() - shown < 130) return;
         shown = Date.now();
-        setWorking({ step: "engine", games: parts.map((p) => ({ ...p })), fen });
+        setWorking({ step: "engine", games: parts.map((p) => ({ ...p })), fen, first });
       };
       if (todo.length) {
         engines = enginePool().slice(0, Math.max(1, todo.length));
@@ -157,7 +158,8 @@ export function useBlunderwood() {
             const at = i;
             done[at] = await reviewGame(got.losses[at], engine, (n, all, fen) => { parts[at].part = (n / all) * 0.92; show(fen); });
             parts[at].part = 1;
-            show(done[at]!.startFen);
+            parts[at].review = done[at]!;
+            show(done[at]!.startFen, true);
           }
         }));
       }
@@ -192,7 +194,7 @@ export function useBlunderwood() {
     setError("");
     const name = `${game.me.name} against ${game.opponent.name}`;
     let shown = 0;
-    const show = (part: number, fen: string) => { shown = Date.now(); setWorking({ step: "engine", games: [{ name, part }], fen }); };
+    const show = (part: number, fen: string) => { shown = Date.now(); setWorking({ step: "engine", games: [{ name, part }], fen, first: game }); };
     show(0, "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
     try {
       const review = await reviewGame(game, engine, (n, all, fen) => { if (Date.now() - shown > 130) show((n / all) * 0.92, fen); });
