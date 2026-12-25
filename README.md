@@ -5,6 +5,8 @@ the habit behind your losses, and makes puzzles from your own positions.
 
 It runs in your browser. No account, no password, no server.
 
+<a href="https://www.producthunt.com/products/blunderwood?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-blunderwood"><img alt="Find Blunderwood on Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1382538&amp;theme=light"></a>
+
 ![Blunderwood's front page: a chessboard made of blocks, with the losing move marked](docs/images/front.jpg)
 
 ## What it does

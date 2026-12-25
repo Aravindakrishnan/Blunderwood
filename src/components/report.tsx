@@ -47,7 +47,7 @@ export function ReportView({ g, model, onAgain }: { g: AppState; model: string; 
   const top = r.habits[0], eg = top && example(top);
   const next = r.habits.slice(1, 4), rest = r.habits.slice(4);
   const open = (review: number, ply: number) => { location.hash = to("games", review, ply); };
-  const practise = (h?: Habit) => () => { if (h) setPref("theme", KINDS[h.kind].theme); };
+  const practise = (h?: Habit) => () => { if (h) setPref("practise", KINDS[h.kind].theme); };
   const often = (h: Habit) => (h.decided ? `This cost you ${h.decided} of these ${times(r.losses, "game")}` : `Happened ${times(h.count, "time")}, but never lost a game by itself`);
   const phase = (Object.entries(r.phases) as [string, number][]).sort((a, b) => b[1] - a[1])[0];
   const paced = s.reviews.flatMap((x) => x.mistakes).filter((m) => m.spent !== null).length >= 3;

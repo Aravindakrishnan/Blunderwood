@@ -7,11 +7,15 @@
 
 .header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--sky, #eceae4) 94%, transparent); }
 :global(.dark) .header { --sky: #0b0b0b; } :global(.coffee) .header { --sky: #eadfce; }
-.bar { width: min(1200px, 100% - 40px); height: 64px; margin: 0 auto; display: flex; align-items: center; gap: 30px; }
+.bar { width: min(1200px, 100% - 40px); height: 64px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
 .logo { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
 .logo span { width: 34px; height: 34px; background: var(--gold); clip-path: var(--pixel-s); }
 .bar nav { display: none; gap: 28px; font-size: 15px; font-weight: 600; }
 .bar nav a { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.actions { display: flex; align-items: center; gap: 8px; }
+.actions > button { width: 44px; height: 44px; }
+.actions > button:hover { background: var(--muted); }
+.actions > button svg { width: 20px; height: 20px; }
 .bar nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 
 .hero { position: relative; background: linear-gradient(#eceae4, var(--background)); overflow: hidden; }
@@ -21,6 +25,8 @@
 .heroText h1 { font-size: clamp(40px, 5.2vw, 70px); max-width: 11.5em; }
 .lead { margin-top: 20px; max-width: 37ch; font-size: clamp(17px, 1.4vw, 20px); color: var(--muted-foreground); }
 .note { margin-top: 16px; max-width: 46ch; font-size: 15px; color: var(--muted-foreground); }
+.hunt { display: block; width: 250px; margin-top: 20px; }
+.hunt img { display: block; width: 250px; height: 54px; }
 .scene { position: relative; height: min(460px, 108vw); margin-top: 8px; }
 
 .name { margin-top: 28px; max-width: 500px; }
@@ -111,9 +117,9 @@
   .scene { height: 560px; } .picker { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .habits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .picker button { display: grid; } .sheet { padding: 28px 30px 24px; } .pair article { padding: 32px; }
 }
-@media (max-width: 380px) { .open { padding: 0 12px; } }
+@media (max-width: 380px) { .open { padding: 0 12px; } .logo { font-size: 19px; gap: 8px; } .bar { gap: 6px; } .actions { gap: 4px; } }
 @media (min-width: 1000px) {
-  .bar nav { display: flex; }
+  .bar { gap: 24px; } .bar nav { display: flex; }
   .hero { display: grid; align-items: center; height: min(860px, max(640px, calc(100svh - 64px))); }
   .heroText { padding: 0 0 40px; } .heroText > * { max-width: min(500px, 43vw); } .heroText h1 { max-width: 560px; }
   .scene { position: absolute; left: 45%; right: 0; top: 0; bottom: 0; height: auto; margin: 0; }

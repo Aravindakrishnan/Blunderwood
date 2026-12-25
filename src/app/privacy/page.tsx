@@ -7,6 +7,7 @@ export const metadata: Metadata = { title: "Privacy, Blunderwood", description: 
 const PARTS = [
   ["What is kept", "Your chess.com name, your games, reports, puzzles and settings. They stay in this browser, on this device. Blunderwood has no accounts, no database and no server of its own that could collect them."],
   ["What is sent to chess.com", "The player name you type. Your browser asks chess.com's public list of finished games directly, so chess.com sees that request, and your internet address, as it does when you visit their site."],
+  ["What Product Hunt sees", "The front page shows a Product Hunt badge. The picture comes from their site, so they see your internet address when it loads. The app itself has no badge."],
   ["What the coach sees", "If you connect Ollama, the engine's findings go to the model on your own computer: moves, ratings and player names. Ollama can also offer models that run in the cloud; if you pick one of those, the findings leave your computer."],
   ["No tracking", "Blunderwood sets no cookies and has no analytics or ads. The company that hosts the site you're visiting may keep ordinary visit logs."],
   ["How to delete it", "In the app, open \"Your saved games\" at the bottom of the page and choose \"Delete everything\". Clearing this site's data in your browser does the same."],
