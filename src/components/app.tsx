@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Loader2, Square } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "./button";
 import { cn } from "@/ui/cn";
@@ -9,17 +9,17 @@ import { Field, Input, Select } from "@/ui/field";
 import { Volume2, VolumeX } from "lucide-react";
 import { soundSample } from "@/lib/play-sound";
 import { ThemeToggle } from "@/ui/theme-toggle";
-import { useBlunderwood, type AppState, type Working } from "@/lib/use-blunderwood";
+import { useBlunderwood, type AppState } from "@/lib/use-blunderwood";
 import { usePref } from "@/lib/use-pref";
 import { to, useRoute, type Route } from "@/lib/use-route";
 import { GO } from "@/landing/name-form";
 import { AddGame } from "./add-game";
 import { CoachSetup } from "./coach-setup";
 import { YourData } from "./your-data";
-import { Board } from "./board";
 import { Games } from "./games";
 import { Outcome, PuzzleBoard, Puzzles } from "./puzzles";
 import { Piece } from "./pieces";
+import { Progress } from "./progress";
 import { ReportView } from "./report";
 import { Result } from "./result";
 
@@ -180,35 +180,6 @@ function Start({ g, model, onDone, onBack }: { g: AppState; model: string; onDon
           <Outcome s={s} goal="Try one: checkmate in one move" about="You play White. Tap a piece, then where it should go." answer="Checkmate. Your own puzzles come from your own games." />
         )} />
       </div>
-    </div>
-  );
-}
-
-function Progress({ working, onStop }: { working: NonNullable<Working>; onStop: () => void }) {
-  const games = working.step === "engine" ? working.games : [];
-  const all = games.length ? games.reduce((n, x) => n + x.part, 0) / games.length : 0;
-  const done = games.filter((x) => x.part >= 1).length;
-  return (
-    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-16">
-      <div>
-        <h1 className="text-title font-bold">{working.step === "games" ? "Getting your games from chess.com" : games.length === 1 ? "Going through your game" : "Going through your games"}</h1>
-        <p className="mt-2 text-body-lg text-muted-foreground" aria-live="polite">{games.length === 1 ? "The engine looks at every position, then longer at your mistakes." : games.length ? `${done} of ${games.length} finished` : "Newest first, until there are enough losses."}</p>
-        <div className="mt-6 h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Review" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(all * 100)}>
-          <div className="h-full rounded-full bg-[var(--good)] transition-[width] duration-200" style={{ width: `${Math.max(2, all * 100)}%` }} />
-        </div>
-        {games.length > 0 && (
-          <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
-            {games.map((x, i) => (
-              <li key={i} className="flex h-10 items-center justify-between gap-3 border-b border-border">
-                <span className="truncate font-medium">{x.name}</span>
-                <span className="shrink-0 text-small text-muted-foreground tabular-nums">{x.part >= 1 ? "Done" : x.part > 0 ? `${Math.round(x.part * 100)}%` : "Waiting"}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-        <Button variant="secondary" className="mt-6" onClick={onStop}><Square className="h-3 w-3" fill="currentColor" /> Stop</Button>
-      </div>
-      <div className="mx-auto w-full max-w-[400px]"><Board fen={working.step === "engine" ? working.fen : "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"} side="w" label="The position being looked at" silent /></div>
     </div>
   );
 }

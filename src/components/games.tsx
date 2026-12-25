@@ -1,9 +1,8 @@
 "use client";
 
-import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, ExternalLink, Loader2, Pause, Play } from "lucide-react";
+import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, Clock, ExternalLink, Loader2, Pause, Play } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Chess } from "chess.js";
-import { Badge } from "@/ui/badge";
 import { Button } from "./button";
 import { cn } from "@/ui/cn";
 import { type Explained } from "@/lib/api";
@@ -153,7 +152,12 @@ export function Game({ r, tab, index, ply, model, noteOf, onExplain, children }:
   );
 }
 
-const TONE = { blunder: "danger", mistake: "warning", inaccuracy: "neutral" } as const;
+const GRADE = {
+  blunder: { label: "Big mistake", look: "bg-[#c8372e] text-white" },
+  mistake: { label: "Mistake", look: "bg-gold text-[#161616]" },
+  inaccuracy: { label: "Small mistake", look: "bg-muted text-foreground" },
+} as const;
+const seconds = (s: number) => { const n = Math.round(s); return `${n} ${n === 1 ? "second" : "seconds"}`; };
 
 function MistakeCard({ m, model, note, onExplain, trying, onLine, onTry }: {
   m: Mistake; model: string; note?: Explained; onExplain: () => Promise<void>; trying: boolean;
@@ -169,10 +173,14 @@ function MistakeCard({ m, model, note, onExplain, trying, onLine, onTry }: {
   }
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge tone={TONE[m.grade]}>{{ blunder: "Big mistake", mistake: "Mistake", inaccuracy: "Small mistake" }[m.grade]}</Badge>
-        {m.rushed && <Badge dot={false}>Played in {m.spent! < 1 ? "under a second" : `${Math.round(m.spent!)} s`}</Badge>}
-        {m.lowTime && <Badge dot={false}>{Math.round(m.clock!)} s left</Badge>}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span className={cn("inline-flex h-8 items-center px-3.5 text-small font-bold [clip-path:var(--pixel-s)]", GRADE[m.grade].look)}>{GRADE[m.grade].label}</span>
+        {(m.rushed || m.lowTime) && (
+          <span className="inline-flex items-center gap-2 text-body text-muted-foreground">
+            <Clock className="h-4 w-4 shrink-0" aria-hidden />
+            {m.rushed ? `Played in ${m.spent! < 1 ? "under a second" : seconds(m.spent!)}` : `${seconds(m.clock!)} left on the clock`}
+          </span>
+        )}
       </div>
       <h2 className="text-[1.500rem] leading-tight tracking-[-0.02em] font-bold">{KINDS[m.kind].label}</h2>
       {trying ? <p className="text-body-lg">Your move. Find something better than what you played in the game.</p> : (

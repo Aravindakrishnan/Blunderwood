@@ -119,9 +119,11 @@ export function Landing() {
       </main>
       <footer className={s.footer}>
         <div className={s.wrap}>
-          <p>Blunderwood isn&apos;t made by, approved by or connected to Chess.com.</p>
-          <p>It&apos;s free and open source under the GPL. <a href={REPO} target="_blank" rel="noopener noreferrer"><GitHubMark size={16} className={s.mark} />See it on GitHub</a>, and read about <Link href="/privacy">privacy</Link>.</p>
-          <p>It uses <a href="https://stockfishchess.org" target="_blank" rel="noopener noreferrer">Stockfish</a>, also under the GPL. <a href="/engine/Copying.txt" target="_blank">Licence</a> and <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener noreferrer">source</a>.</p>
+          <div className={s.words}>
+            <p>Blunderwood isn&apos;t made by, approved by or connected to Chess.com.</p>
+            <p>It&apos;s free and open source under the GPL. <a href={REPO} target="_blank" rel="noopener noreferrer"><GitHubMark size={16} className={s.mark} />See it on GitHub</a>, and read about <Link href="/privacy">privacy</Link>.</p>
+            <p>It uses <a href="https://stockfishchess.org" target="_blank" rel="noopener noreferrer">Stockfish</a>, also under the GPL. <a href="/engine/Copying.txt" target="_blank">Licence</a> and <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener noreferrer">source</a>.</p>
+          </div>
           <ProductHunt className={s.hunt} />
         </div>
       </footer>
