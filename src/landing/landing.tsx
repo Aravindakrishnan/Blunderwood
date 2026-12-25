@@ -5,7 +5,9 @@ import { REPO } from "@/lib/site";
 import { ButtonLink } from "@/components/button";
 import { GitHubMark } from "@/components/github-mark";
 import { Piece } from "@/components/pieces";
+import { ProductHunt } from "@/components/product-hunt";
 import { Board3D } from "@/scene/board-3d";
+import { ThemeToggle } from "@/ui/theme-toggle";
 import { NameForm } from "./name-form";
 import { ReviewDemo } from "./review-demo";
 import { PuzzleDemo } from "./puzzle-demo";
@@ -31,7 +33,7 @@ export function Landing() {
         <div className={s.bar}>
           <a href="#top" className={s.logo}><span><Piece type="n" color="b" /></span>Blunderwood</a>
           <nav aria-label="Page"><a href="#review">The review</a><a href="#puzzles">Puzzles</a><a href="#coach">The coach</a><a href="#questions">Questions</a><a href={REPO} target="_blank" rel="noopener noreferrer"><GitHubMark />GitHub</a></nav>
-          <ButtonLink href="/app" className={s.open}>Open app</ButtonLink>
+          <div className={s.actions}><ThemeToggle /><ButtonLink href="/app" className={s.open}>Open app</ButtonLink></div>
         </div>
       </header>
       <main id="top">
@@ -41,6 +43,7 @@ export function Landing() {
             <p className={s.lead}>Blunderwood finds the move that lost each game, shows you the habit behind it, and makes puzzles from your own positions.</p>
             <NameForm id="hero-name" />
             <p className={s.note}>Free and <a href={REPO} target="_blank" rel="noopener noreferrer"><GitHubMark size={16} className={s.mark} />open source on GitHub</a>. No password, no account. On the board: the Immortal Game, London 1851, from the loser&apos;s side.</p>
+            <ProductHunt className={s.hunt} />
           </div>
           <div className={s.scene}><Board3D review={hero.review} from={33} who="Kieseritzky" /></div>
         </section>
@@ -119,6 +122,7 @@ export function Landing() {
           <p>Blunderwood isn&apos;t made by, approved by or connected to Chess.com.</p>
           <p>It&apos;s free and open source under the GPL. <a href={REPO} target="_blank" rel="noopener noreferrer"><GitHubMark size={16} className={s.mark} />See it on GitHub</a>, and read about <Link href="/privacy">privacy</Link>.</p>
           <p>It uses <a href="https://stockfishchess.org" target="_blank" rel="noopener noreferrer">Stockfish</a>, also under the GPL. <a href="/engine/Copying.txt" target="_blank">Licence</a> and <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener noreferrer">source</a>.</p>
+          <ProductHunt className={s.hunt} />
         </div>
       </footer>
     </div>

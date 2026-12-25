@@ -25,7 +25,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Black unless you chose another. Applies the theme before first paint, so the page never flashes the wrong one. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full">{children}</body>
+      {/* Browser extensions add their own attributes to <body> before React starts; that is not our mistake to report. */}
+      <body className="min-h-full" suppressHydrationWarning>{children}</body>
     </html>
   );
 }

@@ -104,7 +104,7 @@ function queue(list: Puzzle[], theme: Theme | "all", now: number): Puzzle[] {
 }
 
 export function Puzzles({ g, active }: { g: AppState; active: boolean }) {
-  const [theme, setTheme] = usePref<Theme | "all">("theme", "all", ["all", ...(Object.keys(THEMES) as Theme[])]);
+  const [theme, setTheme] = usePref<Theme | "all">("practise", "all", ["all", ...(Object.keys(THEMES) as Theme[])]);
   const [count, setCount] = usePref<string>("count", "10");
   const [picked, setPicked] = useState<string | null>(null);
   const [run, setRun] = useState(0);
