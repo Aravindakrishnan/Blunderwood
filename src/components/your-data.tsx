@@ -6,6 +6,7 @@ import { api } from "@/lib/api";
 import { REPO } from "@/lib/site";
 import type { AppState } from "@/lib/use-blunderwood";
 import { Button } from "./button";
+import { GitHubMark } from "./github-mark";
 
 /** The foot of the app: where your games are kept, and how to take them along or delete them. */
 export function YourData({ g }: { g: AppState }) {
@@ -45,7 +46,7 @@ export function YourData({ g }: { g: AppState }) {
         </details>
         <p className="mt-2 flex flex-wrap gap-x-5 text-muted-foreground">
           <Link href="/privacy" className="flex min-h-11 items-center underline underline-offset-4">Privacy</Link>
-          <a href={REPO} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center underline underline-offset-4">Source code</a>
+          <a href={REPO} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 underline underline-offset-4"><GitHubMark />GitHub</a>
         </p>
       </div>
     </footer>

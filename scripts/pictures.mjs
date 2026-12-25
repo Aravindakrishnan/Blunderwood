@@ -6,7 +6,7 @@
 import { mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-const [url = "http://localhost:3000", from] = process.argv.slice(2);
+const [url = "http://localhost:2180", from] = process.argv.slice(2);
 const { chromium } = from ? createRequire(from.replace(/\/?$/, "/"))("playwright-core") : await import("playwright-core");
 const here = fileURLToPath(new URL("../launch/", import.meta.url));
 mkdirSync(here, { recursive: true });

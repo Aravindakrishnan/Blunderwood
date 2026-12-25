@@ -102,7 +102,7 @@ function AddForm({ g }: { g: AppState }) {
           <div className="space-y-6">
             <div onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { if (!e.dataTransfer.files.length) { setOver(false); return; } e.preventDefault(); setOver(false); void take(e.dataTransfer.files[0]); }}>
               <Field label="Your game (PGN)" htmlFor="pgn">
-                <Textarea id="pgn" value={text} onChange={(e) => put(e.target.value)} spellCheck={false} autoComplete="off" rows={9} placeholder="1. e4 e5 2. Nf3 Nc6 3. Bc4 …"
+                <Textarea id="pgn" value={text} onChange={(e) => put(e.target.value)} spellCheck={false} autoComplete="off" rows={9} placeholder={"Paste your game here. For example:\n1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5"}
                   className={cn("min-h-56 text-body-lg", over && "outline-3 outline-gold")} />
               </Field>
               <div className="mt-3 flex flex-wrap items-center gap-2">

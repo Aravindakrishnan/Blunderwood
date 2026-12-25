@@ -11,7 +11,7 @@
 .logo { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
 .logo span { width: 34px; height: 34px; background: var(--gold); clip-path: var(--pixel-s); }
 .bar nav { display: none; gap: 28px; font-size: 15px; font-weight: 600; }
-.bar nav a { display: flex; align-items: center; min-height: 44px; }
+.bar nav a { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .bar nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 
 .hero { position: relative; background: linear-gradient(#eceae4, var(--background)); overflow: hidden; }
@@ -27,6 +27,7 @@
 .name label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
 .name > div { display: grid; gap: 10px; }
 .name input { min-width: 0; height: 52px; padding: 0 16px; border: 1.500px solid var(--border-strong); border-radius: 10px; background: var(--card); color: var(--foreground); font-size: 17px; font-weight: 600; outline-offset: 2px; }
+.name input::placeholder { color: var(--muted-foreground); font-weight: 500; opacity: 1; }
 .name p { margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--bad); }
 
 .band { padding: 84px 0; }
@@ -98,6 +99,7 @@
 .last { display: grid; justify-items: center; text-align: center; }
 .last > p { margin-top: 12px; } .last form { width: 100%; text-align: left; }
 .gold .name input { background: #fff; color: #161616; border-color: #a98425; }
+.gold .name input::placeholder { color: #67625a; }
 .gold .name button { background: #161616; color: #fff; } .gold .name button:hover { background: #383838; }
 .gold .name p { color: #8f1f17; }
 .footer { padding: 34px 0 44px; background: #131313; color: #c4c0b7; font-size: 15px; }
@@ -121,3 +123,5 @@
 }
 @media (min-width: 1500px) { .scene { right: calc(50% - 860px); } }
 @media (prefers-reduced-motion: reduce) { .faq details { --t: 0s; } }
+.note a { text-decoration: underline; text-underline-offset: 4px; color: var(--foreground); font-weight: 600; }
+.mark { display: inline-block; margin-right: 6px; vertical-align: -2px; }

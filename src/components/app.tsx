@@ -144,11 +144,11 @@ function Start({ g, model, onDone, onBack }: { g: AppState; model: string; onDon
         <p className="mt-4 text-body-lg text-muted-foreground">Give your chess.com username. A chess engine goes through your last losses, finds the habits that cost you, and turns your own mistakes into puzzles.</p>
         <form onSubmit={submit} className="mt-8 space-y-5">
           <Field label="chess.com username" htmlFor="player">
-            <Input id="player" value={name} onChange={(e) => setTyped(e.target.value)} autoComplete="off" autoCapitalize="none" spellCheck={false} maxLength={30} className="h-11 text-body-lg" />
+            <Input id="player" placeholder="Type your username" value={name} onChange={(e) => setTyped(e.target.value)} autoComplete="off" autoCapitalize="none" spellCheck={false} maxLength={30} className="h-11 text-body-lg" />
           </Field>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Lost games to review" htmlFor="losses">
-              <Input id="losses" type="number" inputMode="numeric" min={1} max={50} value={losses} onChange={(e) => setLosses(e.target.value)} className="h-11" />
+              <Input id="losses" type="number" placeholder="1 to 50" inputMode="numeric" min={1} max={50} value={losses} onChange={(e) => setLosses(e.target.value)} className="h-11" />
             </Field>
             <Field label="Game speed" htmlFor="class">
               <Select id="class" value={cls} onChange={(e) => setCls(e.target.value as typeof cls)} className="h-11">

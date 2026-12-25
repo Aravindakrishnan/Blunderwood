@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SAMPLES } from "@/lib/samples";
 import { REPO } from "@/lib/site";
 import { ButtonLink } from "@/components/button";
+import { GitHubMark } from "@/components/github-mark";
 import { Piece } from "@/components/pieces";
 import { Board3D } from "@/scene/board-3d";
 import { NameForm } from "./name-form";
@@ -15,6 +16,7 @@ const QUESTIONS = [
   ["Do I give my chess.com password?", "No, only your name. chess.com lists every player's finished games in public, and Blunderwood reads that list."],
   ["Who finds the mistakes, an AI?", "No. Stockfish, a chess engine far stronger than any human, finds them and checks every puzzle. A language model only puts the findings into words. If it names a move the engine didn't, that sentence is left out."],
   ["Do I need an AI model?", "No. The report, the charts and the puzzles work without one. With a model on your own computer, through the free app Ollama, you also get a coach who explains each mistake."],
+  ["Is it free?", "Yes. It is open source, so anyone can read the code, change it or help improve it. The project is on GitHub, linked at the top and bottom of this page."],
   ["What do I need to run it?", "Only a browser. The chess engine runs inside the page. The coach is extra, and needs Ollama on your computer."],
   ["Where are my games kept?", "In your browser, on your device. There is no account and no server that collects them. You can save a backup or delete everything at any time."],
   ["How are the puzzles made?", "First from moves you missed, then from chances your opponents had. After that Blunderwood plays on from your real positions until the engine finds a new spot with one right answer."],
@@ -28,7 +30,7 @@ export function Landing() {
       <header className={s.header}>
         <div className={s.bar}>
           <a href="#top" className={s.logo}><span><Piece type="n" color="b" /></span>Blunderwood</a>
-          <nav aria-label="Page"><a href="#review">The review</a><a href="#puzzles">Puzzles</a><a href="#coach">The coach</a><a href="#questions">Questions</a></nav>
+          <nav aria-label="Page"><a href="#review">The review</a><a href="#puzzles">Puzzles</a><a href="#coach">The coach</a><a href="#questions">Questions</a><a href={REPO} target="_blank" rel="noopener noreferrer"><GitHubMark />GitHub</a></nav>
           <ButtonLink href="/app" className={s.open}>Open app</ButtonLink>
         </div>
       </header>
@@ -38,7 +40,7 @@ export function Landing() {
             <h1>Every game you lost is a <span className="pixel-word">puzzle</span></h1>
             <p className={s.lead}>Blunderwood finds the move that lost each game, shows you the habit behind it, and makes puzzles from your own positions.</p>
             <NameForm id="hero-name" />
-            <p className={s.note}>No password, no account. On the board: the Immortal Game, London 1851, from the loser&apos;s side.</p>
+            <p className={s.note}>Free and <a href={REPO} target="_blank" rel="noopener noreferrer"><GitHubMark size={16} className={s.mark} />open source on GitHub</a>. No password, no account. On the board: the Immortal Game, London 1851, from the loser&apos;s side.</p>
           </div>
           <div className={s.scene}><Board3D review={hero.review} from={33} who="Kieseritzky" /></div>
         </section>
@@ -115,7 +117,7 @@ export function Landing() {
       <footer className={s.footer}>
         <div className={s.wrap}>
           <p>Blunderwood isn&apos;t made by, approved by or connected to Chess.com.</p>
-          <p>It&apos;s free and open source under the GPL. <a href={REPO} target="_blank" rel="noopener noreferrer">Source code</a> and <Link href="/privacy">privacy</Link>.</p>
+          <p>It&apos;s free and open source under the GPL. <a href={REPO} target="_blank" rel="noopener noreferrer"><GitHubMark size={16} className={s.mark} />See it on GitHub</a>, and read about <Link href="/privacy">privacy</Link>.</p>
           <p>It uses <a href="https://stockfishchess.org" target="_blank" rel="noopener noreferrer">Stockfish</a>, also under the GPL. <a href="/engine/Copying.txt" target="_blank">Licence</a> and <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener noreferrer">source</a>.</p>
         </div>
       </footer>

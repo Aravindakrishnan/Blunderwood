@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 import path from "node:path";
 
 const ROOT = path.join(import.meta.dirname, "../out");
-const PORT = Number(process.argv[2] ?? 3000);
+const PORT = Number(process.argv[2] ?? 2180);
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".wasm": "application/wasm", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8" };
 const isFile = (f) => stat(f).then((s) => s.isFile(), () => false);
 
