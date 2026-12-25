@@ -9,6 +9,8 @@
 | [Next.js](https://github.com/vercel/next.js), [React](https://github.com/facebook/react), [three.js](https://github.com/mrdoob/three.js), [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) | npm | MIT |
 | [Lucide](https://github.com/lucide-icons/lucide) icons | npm | ISC |
 
+The GitHub logo belongs to GitHub and is only used on links to this project there.
+
 The pieces, the 3D board and the sounds were made for Blunderwood, in code. Please don't add chess.com's or anyone else's
 piece sets, board colours, sounds or logos.
 

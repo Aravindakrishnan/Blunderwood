@@ -1,7 +1,7 @@
 # Security
 
 Found a way Blunderwood could harm someone who uses it? Please don't open a public issue. Use **Report a vulnerability** on the
-repository's [Security tab](https://github.com/Aravindakrishnan/Blunderwood-/security), which only the maintainers can see. Say what
+repository's [Security tab](https://github.com/Aravindakrishnan/Blunderwood/security), which only the maintainers can see. Say what
 happens and how to repeat it.
 
 The latest version on `main` is the one that gets fixes.

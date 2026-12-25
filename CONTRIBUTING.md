@@ -4,7 +4,7 @@ Thank you. You don't have to be good at chess, or at code: a clear bug report he
 
 ## Report a bug or suggest something
 
-Open an [issue](https://github.com/Aravindakrishnan/Blunderwood-/issues). For a wrong review or puzzle, paste the game's PGN. For anything
+Open an [issue](https://github.com/Aravindakrishnan/Blunderwood/issues). For a wrong review or puzzle, paste the game's PGN. For anything
 else, say what you did, what you expected and which browser you use. Issues are public, so leave out anything private.
 
 For a big change, open an issue before you write it, so nobody's work is wasted.
@@ -13,7 +13,7 @@ For a big change, open an issue before you write it, so nobody's work is wasted.
 
 ```bash
 pnpm install
-pnpm dev      # http://localhost:3000
+pnpm dev      # http://localhost:2180
 pnpm check    # lint, types and tests: run it before you open a pull request
 ```
 

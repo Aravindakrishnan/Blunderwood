@@ -23,7 +23,7 @@ export function NameForm({ id }: { id: string }) {
     }}>
       <label htmlFor={id}>Your chess.com name</label>
       <div>
-        <input id={id} value={name} onChange={(e) => { setName(e.target.value); setWrong(false); }} maxLength={30} autoComplete="off" autoCapitalize="none" spellCheck={false} aria-invalid={wrong || undefined} aria-describedby={wrong ? `${id}-wrong` : undefined} />
+        <input id={id} placeholder="Type your username" value={name} onChange={(e) => { setName(e.target.value); setWrong(false); }} maxLength={30} autoComplete="off" autoCapitalize="none" spellCheck={false} aria-invalid={wrong || undefined} aria-describedby={wrong ? `${id}-wrong` : undefined} />
         <Button type="submit" size="lg">Find my mistakes</Button>
       </div>
       {wrong && <p id={`${id}-wrong`} role="alert">Type the name from your chess.com profile: letters, numbers, - and _.</p>}

@@ -10,8 +10,8 @@ const pixel = localFont({ src: "../fonts/pixelify-sans-latin.woff2", weight: "40
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  // Link previews need the public address for their picture.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  // Link previews need the public address for their picture. Netlify gives it as URL.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || "http://localhost:2180"),
   title: "Blunderwood: every game you lost is a puzzle",
   description: "Give your chess.com name. Blunderwood finds the move that lost each game, shows the habit behind it, and makes puzzles from your own positions.",
 };

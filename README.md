@@ -24,13 +24,13 @@ It runs in your browser. No account, no password, no server.
 You need [Node.js](https://nodejs.org) 22.18 or newer and [pnpm](https://pnpm.io/installation).
 
 ```bash
-git clone https://github.com/Aravindakrishnan/Blunderwood-.git blunderwood
+git clone https://github.com/Aravindakrishnan/Blunderwood.git blunderwood
 cd blunderwood
 pnpm install
 pnpm dev
 ```
 
-Open <http://localhost:3000>. That's all: there are no keys, no database and no settings to fill in.
+Open <http://localhost:2180>. That's all: there are no keys, no database and no settings to fill in.
 
 ### Turn on the coach (optional)
 
@@ -60,8 +60,10 @@ work, and serve it from the root of a domain:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-site.example pnpm build
-pnpm start   # try the built site on http://localhost:3000
+pnpm start   # try the built site on http://localhost:2180
 ```
+
+On Netlify, import the repository and deploy: `netlify.toml` has the settings, and the address is found by itself.
 
 If you publish a changed version, point `src/lib/site.ts` at your own source code. The licence asks for that.
 

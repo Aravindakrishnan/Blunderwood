@@ -153,7 +153,7 @@ export function Puzzles({ g, active }: { g: AppState; active: boolean }) {
         </section>
         <form className="rounded-lg bg-muted p-6" onSubmit={(e) => { e.preventDefault(); if (n >= 1 && n <= 200) void g.make(n, theme); }}>
           <div className="grid grid-cols-[6.500rem_minmax(0,1fr)] gap-4">
-            <Field label="How many" htmlFor="count"><Input id="count" type="number" inputMode="numeric" min={1} max={200} value={count} onChange={(e) => setCount(e.target.value)} disabled={!!g.making} /></Field>
+            <Field label="How many" htmlFor="count"><Input id="count" type="number" placeholder="1 to 200" inputMode="numeric" min={1} max={200} value={count} onChange={(e) => setCount(e.target.value)} disabled={!!g.making} /></Field>
             <Field label="What to practise" htmlFor="theme">
               <Select id="theme" value={theme} onChange={(e) => { setTheme(e.target.value as Theme | "all"); setPicked(null); setRun((x) => x + 1); }} disabled={!!g.making}>
                 <option value="all">A mix</option>
