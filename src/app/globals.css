@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import "../ui/tokens.css";
+
+/*
+  Blunderwood's own look, over the base tokens in src/ui/tokens.css: black, off-white and stone, with one gold for what matters most.
+  Red and green are only ever a wrong and a right move.
+  Buttons have corners cut like pixels; cards and pictures are round.
+*/
+:root {
+  --sq-light: #e6dfd1;
+  --sq-dark: #978e7e;
+  --sq-last: #d9b54a;
+  --sq-pick: #ffc53d;
+  --good: #1d7a48;
+  --bad: #c2362d;
+  --graph-you: #8c8579;
+  --gold: #ffd166;
+  --field: #131313;
+  --field-soft: #262626;
+  --field-text: #f5f3ee;
+  --field-muted: #b9b5ac;
+  --pixel-s: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+  --pixel-m: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px));
+}
+:root:not(.dark):not(.coffee) {
+  --background: #f7f6f3;
+  --card: #ffffff;
+  --muted: #eae8e2;
+  --foreground: #161616;
+  --muted-foreground: #57544d;
+  --border: #dcd9d1;
+  --border-strong: #b5b0a5;
+  --primary: #161616;
+  --primary-foreground: #ffffff;
+  --primary-hover: #333333;
+  --ring: #1d5fd1;
+}
+.dark {
+  --background: #0b0b0b;
+  --card: #151515;
+  --muted: #1c1c1c;
+  --foreground: #f5f3ee;
+  --muted-foreground: #aeaaa1;
+  --border: #2b2b2b;
+  --border-strong: #4a4845;
+  --primary: #ffd166;
+  --primary-foreground: #161616;
+  --primary-hover: #ffdf94;
+  --sq-light: #d8d1c3;
+  --sq-dark: #82796b;
+  --good: #46c47a;
+  --bad: #f2645a;
+  --graph-you: #b3ada1;
+  --field: #131313;
+  --field-soft: #252525;
+}
+.coffee {
+  --sq-light: #f0dfc6;
+  --sq-dark: #b08b67;
+  --sq-last: #dcb142;
+  --good: #35702f;
+  --bad: #b3261e;
+  --graph-you: #a57d57;
+  --field: #35231a;
+  --field-soft: #4a3326;
+  --field-muted: #d9c7b4;
+}
+.checks { height: 24px; background: repeating-conic-gradient(var(--check-a) 0 25%, var(--check-b) 0 50%) 0 0 / 24px 24px; }
+@theme inline {
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-gold: var(--gold);
+  --color-field: var(--field);
+  --color-field-soft: var(--field-soft);
+  --color-field-text: var(--field-text);
+  --color-field-muted: var(--field-muted);
+}
+
+/* The board's frame takes the colour of what just happened on it. */
+.framed { border-radius: 12px; transition: box-shadow 200ms ease-out; }
+.framed[data-tone="good"] { box-shadow: 0 0 0 5px #1d9a58; }
+.framed[data-tone="bad"] { box-shadow: 0 0 0 5px #d9443a; }
+.framed[data-tone="tip"] { box-shadow: 0 0 0 5px var(--gold); }
+
+.piece { transition: transform 220ms cubic-bezier(0.25, 0.8, 0.3, 1); will-change: transform; }
+.piece.held { transition: none; z-index: 3; cursor: grabbing; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .pop { animation: pop 320ms cubic-bezier(0.2, 1.2, 0.3, 1) both; }
+  .nope { animation: nope 260ms ease-out; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+@keyframes nope { 25% { transform: translateX(-5px); } 60% { transform: translateX(4px); } }
+
+/* The one gold pixel word. Its letters stay apart: the font joins f and i into something else. */
+.pixel-word { display: inline-block; padding: 0 0.16em 0.05em; background: var(--gold); color: #161616; font-family: var(--font-pixel), sans-serif; font-weight: 600; font-size: 0.96em; line-height: 1; letter-spacing: 0; font-variant-ligatures: none; clip-path: var(--pixel-m); }
+html:has([data-landing]) { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html:has([data-landing]) { scroll-behavior: auto; } }

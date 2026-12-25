@@ -1,0 +1,15 @@
+name: Something is wrong
+description: A bug, or a review or puzzle that doesn't make sense
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "What did you do, what did you expect, and what did you see? Pictures help." }
+    validations: { required: true }
+  - type: textarea
+    id: pgn
+    attributes: { label: The game (PGN), description: "Only if it's about a review or a puzzle. It will be public.", render: text }
+  - type: input
+    id: browser
+    attributes: { label: Browser and device, placeholder: "Firefox on Windows, Chrome on Android" }
+    validations: { required: true }

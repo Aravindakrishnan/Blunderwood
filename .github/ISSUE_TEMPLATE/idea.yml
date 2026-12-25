@@ -1,0 +1,8 @@
+name: An idea
+description: Something Blunderwood could do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: What would help you, description: "Tell us the problem first, then your idea if you have one." }
+    validations: { required: true }

@@ -1,0 +1,41 @@
+{
+  "name": "blunderwood",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turns the chess games you lost into puzzles. Runs in your browser, with Stockfish.",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/Aravindakrishnan/Blunderwood-",
+  "repository": { "type": "git", "url": "git+https://github.com/Aravindakrishnan/Blunderwood-.git" },
+  "engines": { "node": ">=22.18" },
+  "packageManager": "pnpm@10.13.1",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node scripts/serve.mjs",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --no-warnings --test tests/*.test.ts",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "samples": "node --no-warnings scripts/samples.ts",
+    "pictures": "node scripts/pictures.mjs"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "lucide-react": "1.93.0",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "20.19.43",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.2",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3"
+  }
+}
